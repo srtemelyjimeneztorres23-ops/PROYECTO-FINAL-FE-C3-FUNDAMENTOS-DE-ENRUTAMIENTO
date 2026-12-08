@@ -1,0 +1,70 @@
+
+
+OBJETIVO
+--------
+El WLC administra AP-BIBLIOTECA y AP-LOBBY, y publica las WLAN Corporativos, Biblioteca y Campus.
+
+
+MANAGEMENT
+----------
+IP: 8.40.72.10
+Mask: 255.255.254.0
+Gateway: 8.40.72.1
+DNS: 8.40.74.131
+Management VLAN ID: 0 (untagged)
+System Name: WLC-FE
+
+ACCESO GUI
+----------
+Se utilizo la PC Admin_TI (IP por DHCP, red 8.40.75.10).
+
+Navegador:
+http://8.40.72.10  (asistente inicial)
+https://8.40.72.10 (despues del asistente)
+
+Credenciales:
+Usuario: Admin
+Password: Cisco123
+
+WLAN
+----
+1. Corporativos
+   WPA2 Personal / PSK
+   Clave: Cisco123
+   Creada con el asistente inicial
+
+2. Biblioteca
+   WPA2 Personal / PSK
+   Clave: Cisco123
+
+3. Campus
+   WPA2 Personal / PSK
+   Clave: Cisco123
+
+AP GROUP BIBLIOTECA
+-------------------
+Nombre: Grupo-BIBLIOTECA
+WLAN 1 Corporativos
+WLAN 2 Biblioteca
+AP asignado: AP-BIBLIOTECA
+
+AP GROUP LOBBY
+--------------
+Nombre: Grupo-LOBBY
+WLAN 1 Corporativos
+WLAN 3 Campus
+AP asignado: AP-LOBBY
+
+DHCP PARA CLIENTES WIFI
+-----------------------
+Definido en el asistente inicial (Employee Network)
+Primary DHCP Server: 8.40.75.97 (R3-DHCP)
+Pool WIFI en R3-DHCP: 8.40.72.0/23, gateway 8.40.72.1
+Option 43 en el pool: indica a los APs la IP del WLC
+
+VERIFICACION
+------------
+En WIRELESS -> All APs se verificaron 2 AP activos.
+En WLANs se verificaron las 3 redes habilitadas con [WPA2][Auth(PSK)].
+Se guardo la configuracion con Save Configuration.
+Las laptops reciben IP 8.40.72.x o 8.40.73.x y hacen ping a 8.40.72.1.
