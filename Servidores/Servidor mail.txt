@@ -1,1 +1,15 @@
 
+
+CONFIGURACION IP ESTATICA
+-------------------------
+
+MAIL
+  IP nueva : 8.40.74.130
+  Mascara  : 255.255.255.128
+  Gateway  : 8.40.74.129
+  DNS      : 8.40.74.131
+
+La configuracion se realizo desde:
+Desktop -> IP Configuration -> Static
+
+La red de servidores corresponde a 8.40.74.128/25.
