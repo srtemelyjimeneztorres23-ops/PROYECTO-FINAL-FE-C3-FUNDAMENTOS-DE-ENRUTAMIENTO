@@ -1,0 +1,20 @@
+PCs - cambio de IP estatica a DHCP
+Se configuran en: clic en la PC > Desktop > IP Configuration > marcar DHCP
+Si conserva la IP vieja: marcar Static y volver a DHCP; esperar unos 30 segundos.
+
+PC          Cambio            IP que recibe   Mascara           Gateway      VLAN
+Empleado2   Estatica -> DHCP  8.40.74.11      255.255.255.128   8.40.74.1    3
+Empleado3   Estatica -> DHCP  8.40.74.12      255.255.255.128   8.40.74.1    3
+Empleado4   Estatica -> DHCP  8.40.74.13      255.255.255.128   8.40.74.1    3
+Finanzas    Estatica -> DHCP  8.40.75.6       255.255.255.224   8.40.75.1    4
+Admin_TI    Estatica -> DHCP  8.40.75.69      255.255.255.224   8.40.75.65   5
+Docente     Estatica -> DHCP  8.40.64.11      255.255.248.0     8.40.64.1    300 (gateway virtual HSRP)
+Academico   Estatica -> DHCP  8.40.75.37      255.255.255.224   8.40.75.33   500 (gateway virtual HSRP)
+
+DNS que reciben todas: 8.40.74.131
+
+Pruebas (Desktop > Command Prompt)
+  ipconfig             ver la IP, la mascara y el gateway que recibio
+  ping 8.40.74.129     gateway de la VLAN 2 (SMC1)
+  ping 8.40.74.131     servidor DNS-WEB
+  ping 8.8.8.8         salida hacia el ISP y el Server Google
