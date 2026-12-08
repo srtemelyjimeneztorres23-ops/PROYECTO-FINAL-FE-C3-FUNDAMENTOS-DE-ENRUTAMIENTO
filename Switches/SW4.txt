@@ -35,7 +35,7 @@ interface FastEthernet0/2
  switchport access vlan 6
  switchport nonegotiate
  switchport port-security
- switchport port-security maximum 5
+ switchport port-security maximum 2
  switchport port-security violation shutdown
  switchport port-security mac-address sticky
  spanning-tree portfast
@@ -48,7 +48,7 @@ interface FastEthernet0/3
  switchport access vlan 6
  switchport nonegotiate
  switchport port-security
- switchport port-security maximum 5
+ switchport port-security maximum 2
  switchport port-security violation shutdown
  switchport port-security mac-address sticky
  spanning-tree portfast
