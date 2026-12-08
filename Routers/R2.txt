@@ -1,1 +1,53 @@
-confi
+enable
+configure terminal
+hostname R2
+no ip domain-lookup
+banner motd #Emely Jimenez Torres 20260840 Solo personal autorizado#
+enable secret Cisco123
+line console 0
+ password Cisco123
+ login
+ logging synchronous
+ exec-timeout 5 0
+exit
+interface GigabitEthernet0/1/0
+ description P2P hacia R3-DHCP
+ ip address 8.40.75.106 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ no ip address
+ no shutdown
+exit
+interface GigabitEthernet0/1.300
+ description Docentes
+ encapsulation dot1Q 300
+ ip address 8.40.64.3 255.255.248.0
+ ip helper-address 8.40.75.105
+ standby version 2
+ standby 300 ip 8.40.64.1
+ standby 300 priority 110
+ standby 300 preempt
+exit
+interface GigabitEthernet0/1.500
+ description Academicos
+ encapsulation dot1Q 500
+ ip address 8.40.75.35 255.255.255.224
+ ip helper-address 8.40.75.105
+ standby version 2
+ standby 500 ip 8.40.75.33
+ standby 500 priority 110
+ standby 500 preempt
+exit
+interface GigabitEthernet0/1.999
+ description Admin-Nativa
+ encapsulation dot1Q 999 native
+ ip address 8.40.75.131 255.255.255.224
+ standby version 2
+ standby 999 ip 8.40.75.129
+ standby 999 priority 110
+ standby 999 preempt
+exit
+ip route 0.0.0.0 0.0.0.0 8.40.75.105
+end
+write memory
