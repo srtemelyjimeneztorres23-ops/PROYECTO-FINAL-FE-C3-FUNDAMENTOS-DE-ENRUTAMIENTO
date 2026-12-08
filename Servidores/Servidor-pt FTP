@@ -1,0 +1,13 @@
+FTP
+
+CONFIGURACION IP ESTATICA
+-------------------------
+IP Address: 8.40.74.132
+Subnet Mask: 255.255.255.128
+Default Gateway: 8.40.74.129
+DNS Server: 8.40.74.131
+
+La configuracion se realizo desde:
+Desktop -> IP Configuration -> Static
+
+La red de servidores corresponde a 8.40.74.128/25.
