@@ -1,0 +1,35 @@
+ conexion inalambrica al WLC
+
+Para cada laptop
+  1. Clic en la laptop > Physical.
+  2. Apagarla con el boton de encendido.
+  3. Quitar el modulo Ethernet y arrastrar el modulo WPC300N. Encenderla.
+
+  4. Config > Wireless0:
+  SSID           : segun la laptop (ver abajo, respetar mayusculas)
+  Authentication : WPA2-PSK
+  PSK Pass Phrase: Cisco123
+  IP Configuration: DHCP
+  Dar Enter despues de escribir el SSID y la clave.
+
+  5. Esperar unos 30 segundos hasta que aparezca la linea punteada hacia el AP.
+
+LAPTOP BIBLIOTECA
+  SSID: Biblioteca  | WPA2-PSK | Cisco123 | DHCP
+  Se conecta a AP-BIBLIOTECA (Grupo con las WLANs Corporativos y Biblioteca)
+
+LAPTOP CORPORATIVO
+  SSID: Corporativos  | WPA2-PSK | Cisco123 | DHCP
+  Se conecta a cualquiera de los dos APs (Corporativos esta en ambos grupos)
+
+LAPTOP CAMPUS
+  SSID: Campus  | WPA2-PSK | Cisco123 | DHCP
+  Se conecta a AP-LOBBY (Grupo con las WLANs Campus y Corporativos)
+
+IP esperada en las tres: 8.40.72.x o 8.40.73.x (VLAN 6, gateway 8.40.72.1)
+
+Pruebas (Desktop > Command Prompt)
+  ipconfig
+  ping 8.40.72.1       gateway WIFI en SMC1
+  ping 8.40.74.131     servidor DNS-WEB
+  ping 8.40.72.10      WLC
