@@ -2,7 +2,7 @@ enable
 configure terminal
 hostname SW1
 no ip domain-lookup
-banner motd #Emely Jimenez Torres 20260840 - Solo personal autorizado#
+banner motd #Emely Jimenez Torres 20260840 #
 enable secret Cisco123
 line console 0
  password Cisco123
@@ -49,7 +49,7 @@ interface range FastEthernet0/9 , FastEthernet0/17
  switchport access vlan 500
  switchport nonegotiate
  switchport port-security
- switchport port-security maximum 5
+ switchport port-security maximum 2
  switchport port-security violation shutdown
  switchport port-security mac-address sticky
  spanning-tree portfast
