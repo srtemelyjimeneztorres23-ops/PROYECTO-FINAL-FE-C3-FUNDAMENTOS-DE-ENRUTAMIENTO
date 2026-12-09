@@ -1,0 +1,96 @@
+Paso 1: SSH, usuarios y banners (quién entra y qué se ve)
+Solo en el SMC1 se activa SSH: es como abrir una puerta remota segura para entrar a configurarlo sin estar pegado al cable.
+
+Se crean los usuarios Admin y tu matrícula: son los nombres de usuario con los que se puede iniciar sesión.
+
+Ambos llevan la contraseña cifrada Cisco123: la clave de entrada queda protegida para que no se vea en texto plano.
+
+Mensaje de advertencia con tu nombre completo y matrícula: cuando alguien entra al equipo, aparece un cartel avisando que es de acceso restringido y quién está a cargo.
+
+En los demás equipos solo hostname y banner: a los otros routers y switches no se les monta SSH; solo se les pone su nombre y su cartel de advertencia.
+
+Paso 2: Crear las VLANs en cada equipo
+Se crean las VLANs según las tablas: es como armar grupos separados dentro de la red para que cada área tenga su espacio.
+
+En SMC1 van sus VLANs asignadas: Servidores, Empleados, Finanzas, TI, WIFI y Nativa, cada una con su número y nombre.
+
+En los demás switches y routers van las suyas: por ejemplo, las de Docentes, Académicos y Admin/Nativa donde corresponda.
+
+Los puertos se meten en su grupo: cada cable/puerto queda marcado para el área que le toca, evitando que se mezclen.
+
+Paso 3: Enrutamiento entre VLANs (que las áreas se hablen)
+Las VLANs por sí solas no se comunican entre sí: cada una es como una habitación distinta.
+
+Se activa el paso entre redes: en el switch multicapa (SMC1) se enciende el enrutamiento para que conecte las redes internas que maneja.
+
+Se crean interfaces o subinterfaces por red: cada VLAN recibe su punto de conexión para mandar y recibir paquetes hacia otras VLANs.
+
+Paso 4: HSRP entre R1 y R2 (respaldo automático)
+Se configura HSRP en R1 y R2: es un truco de respaldo para que, si un router falla, el otro siga dando salida sin que se caiga la red.
+
+Aplica para las redes de las VLANs 300, 500 y 999: esos grupos quedan protegidos con redundancia.
+
+R2 es el router Activo: es el que lleva la batuta normalmente en esas redes (con prioridad más alta).
+
+Primera IP útil como Gateway virtual: las PCs y dispositivos usan esa IP compartida como su salida principal.
+
+Segunda y tercera IP útil para R1 y R2: se reparten en orden en las interfaces físicas de cada router para mantener todo ordenado.
+
+Paso 5: SW2 como Puente Raíz (Root Bridge)
+Se pone a SW2 como Puente Raíz en las VLANs 300, 500 y 999: es elegir al "jefe" de la ruta en esas redes para que el tráfico tome el camino que tú decides.
+
+Evita vueltas innecesarias o bucles: así la red se mantiene estable y sabe por dónde mover los datos más rápido.
+
+Paso 6: Poner las IP y máscaras según las tablas
+Se asignan las direcciones IP a routers y switches: cada interfaz recibe su número de red y máscara de acuerdo con los cálculos de las tablas (con 8.43. donde corresponde).
+
+Enlaces punto a punto y redes locales: cada tramo queda con su IP exacta para que no haya choques ni redes mal escritas.
+
+Paso 7: IP automáticas por DHCP desde R3-DHCP
+R3-DHCP reparte las IP: en vez de ir equipo por equipo poniendo IP a mano, este router las entrega automáticamente a las PCs y a los APs de las redes.
+
+Ayuda para que lleguen las peticiones: en los equipos de otras redes se apunta hacia el servidor DHCP para que las solicitudes de IP viajen sin perderse.
+
+Paso 8: Unir cables con LACP (EtherChannel)
+Se usa LACP como protocolo de unión: se juntan enlaces físicos para que trabajen como uno solo más rápido y con respaldo.
+
+Grupo 1 entre SW1 y SW2: esos dos switches comparten enlace agrupado con el grupo 1.
+
+Enlace agrupado entre SMC1 y SW3: también se unen sus cables correspondientes bajo LACP.
+
+Paso 9: Rutas estáticas para toda la red
+Se configuran rutas estáticas estándar: se le indica manualmente a cada equipo cómo llegar a las redes que no tiene conectadas directamente.
+
+Conectividad de punta a punta: así una PC de un lado puede hablar con un servidor o equipo del otro lado sin quedarse sin camino.
+
+Paso 10: Ruta predeterminada hacia el ISP
+Se crea una ruta por defecto hacia el ISP: todo lo que no tenga una ruta específica se manda hacia el proveedor de internet (ISP).
+
+Nota importante: los dispositivos ISP y el servidor Google no se tocan por requerimiento del profesor.
+
+Paso 11: Redes inalámbricas en el WLC y los APs
+Se crean 3 redes Wi-Fi: Corporativos, Biblioteca y Campus.
+
+AP-BIBLIOTECA muestra Corporativos y Biblioteca: solo transmite esos dos nombres en esa zona.
+
+AP-LOBBY muestra Campus y Corporativos: solo transmite esos dos nombres en el lobby.
+
+Paso 12: Claves y acceso al WLC
+Seguridad WPA2-Personal con clave Cisco123: cada red inalámbrica pide esa contraseña para conectarse.
+
+Entrada al WLC con Admin y Cisco123: con ese usuario y esa clave se administra el controlador inalámbrico.
+
+Paso 13: Seguridad general en los switches
+Se activa protección en los switches: se cubren medidas de seguridad de capa 2 (como control de acceso, seguridad de puertos y protección frente a ataques de VLAN, DHCP, ARP y STP).
+
+Menos huecos para intrusos o falsificaciones: se evita que cualquiera conecte un servidor falso o intente tumbar/engañar al switch.
+
+Paso 14: Límite de 2 MACs y apagar puerto si hay falla
+Máximo 2 direcciones MAC por puerto: solo se permiten hasta dos dispositivos/MACs aprendidos en ese puerto.
+
+Modo de violación apagar el puerto: si alguien conecta algo no permitido o se pasa del límite, el puerto se apaga para cortar el problema de raíz.
+
+Paso 15: Probar todo y guardar antes de subir
+Probar que haya conectividad total: se hacen pruebas (como pings) para confirmar que todo responde como debe.
+
+Guardar todo al terminar: se guardan las configuraciones de cada equipo, el WLC y el archivo .pkt antes de subirlo a la plataforma.
