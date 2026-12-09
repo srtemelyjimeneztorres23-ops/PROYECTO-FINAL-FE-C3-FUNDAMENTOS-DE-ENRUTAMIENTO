@@ -1,0 +1,5 @@
+NOTAS
+-----
+Los dispositivos ISP y el servidor Google no se tocaron por requerimiento del profesor.
+Asegurarse de guardar las configuraciones en cada equipo y el archivo .pkt al finalizar las pruebas
+
